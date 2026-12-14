@@ -1,0 +1,6 @@
+<div class="room-card-top"><span class="room-number large">{{number}}</span><span class="status-pill" [ngClass]="statusClass">{{status}}</span></div>
+<p class="kicker">FLOOR {{floor}}</p><h3>{{type}}</h3><p class="room-view">⌂ {{view || 'Hotel grounds'}}</p>
+<div class="room-amenities">@for(item of amenities;track item){<span>{{item}}</span>}</div>
+<div class="room-price">{{price}}<small> / night</small></div>
+@if(guest){<p class="room-guest">Guest · {{guest}}</p>}
+<div class="room-card-foot"><span><i class="clean-dot" [ngClass]="cleaningClass"></i>{{cleaning}}</span>@if(canManage){<select aria-label="Update room status" [value]="status" (change)="updateStatus($any($event.target).value)"><option>Available</option><option>Occupied</option><option>Maintenance</option></select>}</div>
